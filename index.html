@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Alert</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+body{
+    margin:0;
+    font-family:'Orbitron', sans-serif;
+    background:black;
+    color:#ff4c4c;
+    text-align:center;
+    overflow:hidden;
+}
+.container{
+    padding:30px;
+    margin:50px auto;
+    width:90%;
+    max-width:400px;
+    border-radius:20px;
+    background:#111;
+    box-shadow:0 0 40px #ff4c4c;
+}
+h1{font-size:28px;}
+h2{font-size:20px;}
+.warning{font-size:60px;animation:shake 0.5s infinite,pulse 1s infinite;}
+@keyframes shake{0%{transform:translate(0,0);}25%{transform:translate(5px,0);}50%{transform:translate(-5px,0);}75%{transform:translate(5px,0);}100%{transform:translate(0,0);}}
+@keyframes pulse{0%{opacity:0.4;}50%{opacity:1;}100%{opacity:0.4;}}
+.progress{width:100%;background:#333;border-radius:10px;margin:15px 0;overflow:hidden;}
+.bar{width:0%;height:12px;background:#00ffcc;border-radius:10px;transition:width 0.5s;}
+#final{
+    display:none;
+    color:#ff69b4;
+    margin-top:20px;
+    font-weight:bold;
+    font-size:22px;
+    position:relative;
+}
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:float 3s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0px) scale(1);}
+    50%{transform:translateY(-50px) scale(1.2);}
+    100%{transform:translateY(-100px) scale(1);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="warning">⚠️</div>
+<h1>Bostan Khan</h1>
+<h2>System Alert!</h2>
+<p id="msg">Initializing...</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="data">Data Hacked: 0%</p>
+<p id="final">
+❤️ Surprise! محبت کا پیغام: میں تمہیں بہت پسند کرتا ہوں 😄❤️
+</p>
+</div>
+
+<audio id="beep" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+<script>
+let steps=["Connecting...","Scanning...","Uploading..."];
+let i=0,prog=0,data=0;
+let msg=document.getElementById("msg");
+let bar=document.getElementById("bar");
+let dataEl=document.getElementById("data");
+let final=document.getElementById("final");
+let beep=document.getElementById("beep");
+
+let interval=setInterval(()=>{
+    beep.play();
+    msg.innerHTML=steps[i];
+    i++;
+    prog+=33; data+=33;
+    if(data>100)data=100;
+    bar.style.width=prog+"%";
+    dataEl.innerHTML="Data Hacked: "+data+"%";
+
+    if(i>=steps.length){
+        clearInterval(interval);
+        setTimeout(()=>{
+            msg.style.display="none";
+            dataEl.style.display="none";
+            final.style.display="block";
+
+            // Hearts animation
+            for(let j=0;j<10;j++){
+                let heart=document.createElement("div");
+                heart.className="heart";
+                heart.style.left=Math.random()*90+"%";
+                heart.style.color=["#ff69b4","#ff1493","#ff4500"][Math.floor(Math.random()*3)];
+                heart.innerHTML="❤️";
+                final.appendChild(heart);
+                // Remove after animation
+                setTimeout(()=>{heart.remove();},3000);
+            }
+        },1500);
+    }
+},1000);
+</script>
+</body>
+</html>
